@@ -42,7 +42,7 @@ nav {
 
 
 nav a {
-    color: #56818f;
+    color: var(--home-accent);
     text-decoration: none;
     letter-spacing: -1px;
     font-weight: 600;
@@ -50,12 +50,12 @@ nav a {
 }
 
 nav a:hover {
-    color: white;
+    color: var(--home-text);
 }
 
 h1 {
     font-family: 'Poppins', sans-serif;
-    color: rgb(230, 230, 230);
+    color: var(--home-text);
     font-style: italic;
     font-size: 5rem;
     letter-spacing: -2px;
@@ -65,14 +65,14 @@ h1 {
 
 h2 {
     font-family: 'Poppins', sans-serif;
-    color: #cccccc;
+    color: var(--home-text);
     letter-spacing: -2px;
     font-size: 2rem;
 }
 
 h3 {
     font-family: 'Poppins', sans-serif;
-    color: white;
+    color: var(--home-text);
     letter-spacing: -1px;
     font-size: 1.5rem;
 }
@@ -84,23 +84,23 @@ p {
     font-weight: 540;
     line-height: 1.7;
     letter-spacing: -1px;
-    color: #e5e5e5;
+    color: var(--home-text);
 }
 
 p a {
-    color: #56818f;
+    color: var(--home-accent);
     text-decoration: underline;
     font-weight: 600;
 }
 
 p a:hover {
-    color: #7dd3fc;
+    color: var(--home-accent);
     text-decoration: underline;
 }
 
 /* Gallery Trigger Link - styled as h2 */
 .gallery-trigger-link {
-    color: #56818f;
+    color: var(--home-accent);
     text-decoration: none;
     transition: color 0.2s ease;
     cursor: pointer;
@@ -108,7 +108,7 @@ p a:hover {
 }
 
 .gallery-trigger-link:hover {
-    color: white;
+    color: var(--home-text);
 }
 
 .gallery-trigger-link:focus-visible {
@@ -123,7 +123,7 @@ img {
 }
 
 hr {
-    border: 1px solid #333333;
+    border: 1px solid var(--home-border);
 }
 
 ul {
@@ -132,11 +132,11 @@ ul {
     font-weight: 540;
     line-height: 1.7;
     letter-spacing: -1px;
-    color: #e5e5e5;
+    color: var(--home-text);
 }
 
 li a {
-    color: #00bfff;
+    color: var(--home-accent);
     text-decoration: none;
     font-family: 'Inter', sans-serif;
     letter-spacing: -1px;
@@ -146,7 +146,7 @@ li a {
 }
 
 li a:hover {
-    color: #93c5fd;
+    color: var(--home-accent);
     letter-spacing: -1px;
     text-decoration: underline;
 }
@@ -161,13 +161,13 @@ li a:hover {
 
 .home-page,
 .site-page {
-    --home-bg: #0c100f;
-    --home-surface: #121716;
-    --home-text: #f1f4f2;
-    --home-muted: #a2aca8;
-    --home-border: #28302d;
-    --home-accent: #98d5c0;
-    --home-accent-dark: #17372e;
+    --home-bg: #f7f5f1;
+    --home-surface: #ffffff;
+    --home-text: #1c2421;
+    --home-muted: #55615c;
+    --home-border: #e1e4de;
+    --home-accent: #2f7a5f;
+    --home-accent-dark: #dcefe7;
 
     max-width: none;
     padding: 0;
@@ -181,41 +181,17 @@ li a:hover {
 }
 
 .about-page {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.99),
-            rgba(0, 0, 0, 0.99)),
-        url("images/about_bg.png");
-
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: var(--home-bg);
     min-height: 100vh;
 }
 
 .projects-page {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.91),
-            rgba(0, 0, 0, 0.91)),
-        url("images/projects_bg.png");
-
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: var(--home-bg);
     min-height: 100vh;
 }
 
 .contact-page {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.99),
-            rgba(0, 0, 0, 0.99)),
-        url("images/contact_bg.png");
-
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: var(--home-bg);
     min-height: 100vh;
 }
 
@@ -232,7 +208,7 @@ li a:hover {
     z-index: 100;
     padding: 10px 14px;
     background: var(--home-accent);
-    color: #08100d;
+    color: #ffffff;
     border-radius: 6px;
     font-weight: 700;
     transform: translateY(-150%);
@@ -492,11 +468,11 @@ html[lang="ko"] .project-detail-content h3 {
 
 .button-primary {
     background: var(--home-accent);
-    color: #09110e;
+    color: #ffffff;
 }
 
 .button-primary:hover {
-    background: #b0e5d3;
+    filter: brightness(1.12);
 }
 
 .button-secondary {
@@ -505,7 +481,7 @@ html[lang="ko"] .project-detail-content h3 {
 }
 
 .button-secondary:hover {
-    border-color: #4d5954;
+    border-color: var(--home-accent);
     background: var(--home-surface);
 }
 
@@ -523,7 +499,7 @@ html[lang="ko"] .project-detail-content h3 {
     margin-top: 8px;
     border-radius: 50%;
     background: var(--home-accent);
-    box-shadow: 0 0 0 5px rgba(152, 213, 192, 0.1);
+    box-shadow: 0 0 0 5px rgba(47, 122, 95, 0.12);
 }
 
 .hero-note p {
@@ -1121,7 +1097,7 @@ html[lang="ko"] .project-detail-content h3 {
 
 .site-page .series-label {
     margin: 0 0 16px;
-    color: #cccccc;
+    color: var(--home-muted);
     font-family: 'Inter', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
