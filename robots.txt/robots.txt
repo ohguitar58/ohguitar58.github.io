@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ohguitar58.github.io/sitemap.xml
