@@ -1996,3 +1996,53 @@ html[lang="ko"] .project-detail-content h3 {
         font-size: 0.85rem;
     }
 }
+
+
+/* === 2026-11 redesign (staging): thumbnails, spacing rhythm, contact fill === */
+
+/* (1) Project card thumbnails */
+.project-thumb {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--home-border);
+    margin: 0 0 22px;
+}
+
+/* (2) Contact page extra block */
+.contact-note {
+    max-width: 640px;
+    margin-top: 56px;
+    padding: 28px;
+    background: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: 16px;
+}
+.contact-note .contact-note-title {
+    margin: 0 0 8px;
+    color: var(--home-accent);
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.contact-note p {
+    margin: 0 0 14px;
+    color: var(--home-muted);
+    font-size: 0.95rem;
+}
+.contact-note p:last-child { margin-bottom: 0; }
+
+/* (3) One section rhythm across pages (matches .home-section 64px) */
+.site-page .page-hero { padding-block: 72px 64px; }
+.site-page .compact-page-hero { padding-block: 72px 56px; }
+.site-page .page-section { padding-block: 64px; }
+@media (max-width: 720px) {
+    .site-page .page-hero { padding-block: 56px 48px; }
+    .site-page .compact-page-hero { padding-block: 56px 44px; }
+    .site-page .page-section { padding-block: 52px; }
+}

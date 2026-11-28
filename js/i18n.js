@@ -70,6 +70,7 @@ const translations = {
         'projects.project4.title': 'Bible Study Maps',
         'projects.project4.description': 'Geographic storytelling for biblical journeys and historical places, including the travels of Jesus and Paul, the Exodus, and important locations across Israel and Türkiye.',
         'projects.project4.linkText': 'View StoryMap: Leaving Ephesus',
+        'projects.project4.homeText': 'Series home',
         'projects.project5.date': 'July 2026',
         'projects.project5.title': 'AI Automation Pipeline',
         'projects.project5.description': 'An exploration of practical AI workflows that improve productivity, streamline repeated processes, and support useful business solutions.',
@@ -107,7 +108,12 @@ const translations = {
         'contact.description': 'Contact Jonathan Oh by email, GitHub, or LinkedIn.',
         'contact.title': 'Contact — Jonathan Oh',
         'contact.eyebrow': 'Connect',
-        'contact.email': 'Email'
+        'contact.email': 'Email',
+        'contact.noteTitle': 'Currently building',
+        'contact.noteText': 'Email is the fastest way to reach me. To see what I’m working on these days, take a look at my projects.',
+        'contact.noteLink': 'See my projects',
+        'contact.facebook': 'Facebook',
+        'contact.instagram': 'Instagram'
     },
     ko: {
         'language.change': '언어 변경',
@@ -180,6 +186,7 @@ const translations = {
         'projects.project4.title': '성경 공부 지도',
         'projects.project4.description': '예수님과 바울의 여정, 출애굽, 이스라엘과 튀르키예의 주요 장소 등 성경 속 여정과 역사적 배경을 지도 위에서 이야기로 풀어냅니다.',
         'projects.project4.linkText': '스토리맵 보기: 에베소를 떠나며',
+        'projects.project4.homeText': '시리즈 홈',
         'projects.project5.date': '2026년 7월',
         'projects.project5.title': 'AI 자동화 파이프라인',
         'projects.project5.description': '생산성을 높이고 반복 업무를 줄이며 실제 비즈니스 문제를 해결하는 데 도움이 되는 AI 자동화 워크플로우를 탐구합니다.',
@@ -217,7 +224,12 @@ const translations = {
         'contact.description': '이메일, GitHub 또는 LinkedIn을 통해 조나단 오에게 연락하실 수 있습니다.',
         'contact.title': '연락처 — 조나단 오',
         'contact.eyebrow': 'Connect',
-        'contact.email': '이메일'
+        'contact.email': '이메일',
+        'contact.noteTitle': '지금 만들고 있는 것',
+        'contact.noteText': '가장 빠른 연락 방법은 이메일입니다. 요즘 만들고 있는 것들은 프로젝트 페이지에서 보실 수 있습니다.',
+        'contact.noteLink': '프로젝트 보기',
+        'contact.facebook': '페이스북',
+        'contact.instagram': '인스타그램'
     }
 };
 
@@ -235,7 +247,7 @@ const languageControl = `
 
 function getPreferredLanguage() {
     const savedLanguage = localStorage.getItem('site-language');
-    return savedLanguage === 'ko' ? 'ko' : 'en';
+    return savedLanguage === 'en' ? 'en' : 'ko';
 }
 
 function translate(key, language = getPreferredLanguage()) {
