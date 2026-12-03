@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="comments.title">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" data-i18n-content="comments.description" content="Leave a comment for Jonathan Oh.">
+    <title>Comments — Jonathan Oh</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap"
+        rel="stylesheet">
+    <link rel="canonical" href="https://ohguitar58.github.io/comments.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Comments — Jonathan Oh">
+    <meta property="og:description" content="Leave a comment for Jonathan Oh.">
+    <meta property="og:url" content="https://ohguitar58.github.io/comments.html">
+    <meta property="og:image" content="https://ohguitar58.github.io/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .comment-form { display: grid; gap: 14px; max-width: 640px; }
+        .comment-form label { display: grid; gap: 6px; font-weight: 600; font-size: 1rem; }
+        .comment-form label span { font-size: 1rem; font-weight: 600; }
+        .comment-form input, .comment-form textarea { font: inherit; padding: 10px 12px; border: 1px solid #c9ced6; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        .comment-form textarea { min-height: 120px; resize: vertical; }
+        .comment-form .button { justify-self: start; cursor: pointer; }
+        .comment-status { max-width: 640px; padding: 12px 14px; border-radius: 8px; background: #eef6ee; display: none; }
+        .comment-status.error { background: #fbeaea; }
+        .comment-status.show { display: block; }
+        .comment-list { display: grid; gap: 14px; max-width: 640px; margin-top: 16px; }
+        .comment-item { padding: 14px 16px; border: 1px solid #e1e4ea; border-radius: 10px; }
+        .comment-item.pending { background: #fffbe9; }
+        .comment-meta { font-size: 0.85rem; opacity: 0.7; margin-bottom: 6px; }
+        .comment-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+        .comment-empty { max-width: 640px; opacity: 0.7; }
+    </style>
+    <script src="js/i18n.js" defer></script>
+</head>
+
+<body class="site-page comments-page">
+    <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+
+    <header class="home-header">
+        <div class="site-shell home-nav">
+            <a class="home-brand" href="index.html" aria-label="Jonathan Oh, home">JO<span>.</span></a>
+            <nav class="primary-nav" data-i18n-aria-label="nav.label" aria-label="Primary navigation">
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About</a>
+                <a href="projects.html" data-i18n="nav.projects">Projects</a>
+                <a href="comments.html" aria-current="page" data-i18n="nav.comments">Comments</a>
+                <a href="/bible-geography/" data-i18n="nav.biblegeo" data-i18n-href="nav.biblegeoHref">Bible Geography</a>
+            </nav>
+            <div data-language-control></div>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+        <section class="site-shell page-hero compact-page-hero">
+            <p class="eyebrow" data-i18n="comments.eyebrow">Comments</p>
+            <p class="page-intro" data-i18n="comments.intro">Leave a comment or a word of encouragement. No account needed.</p>
+        </section>
+
+        <section class="site-shell page-section">
+            <form id="comment-form" class="comment-form">
+                <label><span data-i18n="comments.name">Your name (optional)</span>
+                    <input type="text" name="name" maxlength="60" autocomplete="name">
+                </label>
+                <label><span data-i18n="comments.text">Your comment</span>
+                    <textarea name="comment" required maxlength="2000"></textarea>
+                </label>
+                <button class="button button-primary" type="submit" id="comment-submit" data-i18n="comments.submit">Post comment</button>
+            </form>
+            <p id="comment-status" class="comment-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="site-shell page-section" aria-labelledby="comment-list-title">
+            <h2 id="comment-list-title" data-i18n="comments.listHeading">Comments</h2>
+            <div id="comment-list" class="comment-list"></div>
+            <p id="comment-empty" class="comment-empty" data-i18n="comments.empty" hidden>No comments yet. Be the first.</p>
+        </section>
+    </main>
+
+    <footer class="home-footer">
+        <div class="site-shell footer-inner">
+            <p data-i18n="footer.copyright">© 2026 Jonathan Oh</p>
+            <div class="footer-links">
+                <a href="https://github.com/ohguitar58" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/jonathan-c-oh-38995641/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="#" data-email-link data-i18n="footer.email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var SHEET_ID = '1kbhWzENSqtZ2AC7etNZoU9dYOLKnUTe683_T197fuNQ';
+        var SHEET_GID = '1177656595';
+        var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScwe-vYDA17tTwzfGIbNzunmxZ5XA7Pz4g3tP9yeddGOeFIGQ/formResponse';
+        var NAME_FIELD = 'entry.857105471';
+        var COMMENT_FIELD = 'entry.1803398005';
+
+        var form = document.getElementById('comment-form');
+        var statusEl = document.getElementById('comment-status');
+        var listEl = document.getElementById('comment-list');
+        var emptyEl = document.getElementById('comment-empty');
+        var submitBtn = document.getElementById('comment-submit');
+        var pending = [];
+        var published = [];
+        var loadFailed = false;
+
+        function t(key) { return window.siteI18n ? window.siteI18n.translate(key) : key; }
+
+        function showStatus(key, isError) {
+            statusEl.textContent = t(key);
+            statusEl.className = 'comment-status show' + (isError ? ' error' : '');
+            statusEl.dataset.key = key;
+        }
+
+        function render() {
+            listEl.textContent = '';
+            var items = pending.map(function (p) { return { name: p.name, text: p.text, when: null, pending: true }; }).concat(published);
+            items.forEach(function (c) {
+                var card = document.createElement('article');
+                card.className = 'comment-item' + (c.pending ? ' pending' : '');
+                var meta = document.createElement('div');
+                meta.className = 'comment-meta';
+                var who = c.name || t('comments.anonymous');
+                meta.textContent = who + ' · ' + (c.pending ? t('comments.justNow') : c.when);
+                var body = document.createElement('p');
+                body.className = 'comment-body';
+                body.textContent = c.text;
+                card.appendChild(meta);
+                card.appendChild(body);
+                listEl.appendChild(card);
+            });
+            if (loadFailed && !items.length) {
+                emptyEl.textContent = t('comments.loadError');
+                emptyEl.hidden = false;
+            } else {
+                emptyEl.textContent = t('comments.empty');
+                emptyEl.hidden = items.length > 0;
+            }
+        }
+
+        function loadComments() {
+            var cb = 'commentsCb' + Date.now();
+            var script = document.createElement('script');
+            window[cb] = function (resp) {
+                delete window[cb];
+                script.remove();
+                if (!resp || resp.status !== 'ok') { loadFailed = true; render(); return; }
+                loadFailed = false;
+                var rows = resp.table.rows || [];
+                published = rows.map(function (r) {
+                    var c = r.c || [];
+                    return {
+                        when: c[0] && (c[0].f || '') || '',
+                        name: c[1] && c[1].v ? String(c[1].v) : '',
+                        text: c[2] && c[2].v ? String(c[2].v) : ''
+                    };
+                }).filter(function (c) { return c.text; }).reverse();
+                // Drop a locally shown comment once the sheet has it.
+                pending = pending.filter(function (p) {
+                    return !published.some(function (c) { return c.text === p.text && c.name === p.name; });
+                });
+                render();
+            };
+            script.onerror = function () { delete window[cb]; script.remove(); loadFailed = true; render(); };
+            script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?headers=1&gid=' + SHEET_GID +
+                '&tqx=out:json;responseHandler:' + cb + '&_=' + Date.now();
+            document.head.appendChild(script);
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = form.elements.name.value.trim();
+            var text = form.elements.comment.value.trim();
+            if (!text) return;
+            submitBtn.disabled = true;
+            submitBtn.textContent = t('comments.sending');
+            var data = new URLSearchParams();
+            data.append(NAME_FIELD, name);
+            data.append(COMMENT_FIELD, text);
+            fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: data })
+                .then(function () {
+                    pending.unshift({ name: name, text: text });
+                    form.reset();
+                    showStatus('comments.thanks', false);
+                    render();
+                })
+                .catch(function () { showStatus('comments.error', true); })
+                .then(function () {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = t('comments.submit');
+                });
+        });
+
+        document.addEventListener('languagechange', function () {
+            if (statusEl.dataset.key) showStatus(statusEl.dataset.key, statusEl.classList.contains('error'));
+            submitBtn.textContent = t('comments.submit');
+            render();
+        });
+
+        // Email link built in the browser so the address is not plain text in the page source.
+        document.querySelectorAll('[data-email-link]').forEach(function (el) {
+            el.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                window.location.href = 'mail' + 'to:' + ['choh76', 'gmail.com'].join('@');
+            });
+        });
+
+        loadComments();
+        setInterval(loadComments, 60000);
+    })();
+    </script>
+</body>
+
+</html>
