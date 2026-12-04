@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="comments.title">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" data-i18n-content="comments.description" content="Leave a comment for Jonathan Oh.">
+    <title>Comments — Jonathan Oh</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap"
+        rel="stylesheet">
+    <link rel="canonical" href="https://ohguitar58.github.io/comments.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Comments — Jonathan Oh">
+    <meta property="og:description" content="Leave a comment for Jonathan Oh.">
+    <meta property="og:url" content="https://ohguitar58.github.io/comments.html">
+    <meta property="og:image" content="https://ohguitar58.github.io/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .comment-form { display: grid; gap: 14px; max-width: 640px; }
+        .comment-form label { display: grid; gap: 6px; font-weight: 600; font-size: 1rem; }
+        .comment-form label span { font-size: 1rem; font-weight: 600; }
+        .comment-form input, .comment-form textarea { font: inherit; padding: 10px 12px; border: 1px solid #c9ced6; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        .comment-form textarea { min-height: 120px; resize: vertical; }
+        .comment-form .button { justify-self: start; cursor: pointer; }
+        .comment-status { max-width: 640px; padding: 12px 14px; border-radius: 8px; background: #eef6ee; display: none; }
+        .comment-status.error { background: #fbeaea; }
+        .comment-status.show { display: block; }
+        .comment-list { display: grid; gap: 14px; max-width: 640px; margin-top: 16px; }
+        .comment-item { padding: 14px 16px; border: 1px solid #e1e4ea; border-radius: 10px; }
+        .comment-item.pending { background: #fffbe9; }
+        .comment-meta { font-size: 0.85rem; opacity: 0.7; margin-bottom: 6px; }
+        .comment-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+        .comment-empty { max-width: 640px; opacity: 0.7; }
+        .comment-body, .comment-status, .comment-note, .comment-empty { font-family: 'Inter', 'Noto Sans KR', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+        .comment-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .comment-actions button { font: inherit; font-size: 0.9rem; color: inherit; padding: 6px 14px; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; cursor: pointer; }
+        .comment-actions button:hover:not(:disabled) { background: #f3f5f8; }
+        .comment-actions button.danger { color: #a12727; border-color: #e3b9b9; }
+        .comment-actions button:disabled { opacity: 0.6; cursor: default; }
+        .comment-edit { width: 100%; box-sizing: border-box; min-height: 90px; font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid #c9ced6; border-radius: 8px; resize: vertical; }
+        .comment-note { max-width: 640px; font-size: 0.9rem; opacity: 0.7; margin: 10px 0 0; }
+    </style>
+    <script src="js/i18n.js" defer></script>
+</head>
+
+<body class="site-page comments-page">
+    <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+
+    <header class="home-header">
+        <div class="site-shell home-nav">
+            <a class="home-brand" href="index.html" aria-label="Jonathan Oh, home">JO<span>.</span></a>
+            <nav class="primary-nav" data-i18n-aria-label="nav.label" aria-label="Primary navigation">
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About</a>
+                <a href="projects.html" data-i18n="nav.projects">Projects</a>
+                <a href="comments.html" aria-current="page" data-i18n="nav.comments">Comments</a>
+                <a href="/bible-geography/" data-i18n="nav.biblegeo" data-i18n-href="nav.biblegeoHref">Bible Geography</a>
+            </nav>
+            <div data-language-control></div>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+        <section class="site-shell page-hero compact-page-hero">
+            <p class="eyebrow" data-i18n="comments.eyebrow">Comments</p>
+            <p class="page-intro" data-i18n="comments.intro">Leave a comment or a word of encouragement. No account needed.</p>
+        </section>
+
+        <section class="site-shell page-section">
+            <form id="comment-form" class="comment-form">
+                <label><span data-i18n="comments.name">Your name (optional)</span>
+                    <input type="text" name="name" maxlength="60" autocomplete="name">
+                </label>
+                <label><span data-i18n="comments.text">Your comment</span>
+                    <textarea name="comment" required maxlength="2000"></textarea>
+                </label>
+                <button class="button button-primary" type="submit" id="comment-submit" data-i18n="comments.submit">Post comment</button>
+            </form>
+            <p class="comment-note" data-i18n="comments.ownNote">You can edit or delete your own comment from the same browser you posted it with.</p>
+            <p id="comment-status" class="comment-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="site-shell page-section" aria-labelledby="comment-list-title">
+            <h2 id="comment-list-title" data-i18n="comments.listHeading">Comments</h2>
+            <div id="comment-list" class="comment-list"></div>
+            <p id="comment-empty" class="comment-empty" data-i18n="comments.empty" hidden>No comments yet. Be the first.</p>
+        </section>
+    </main>
+
+    <footer class="home-footer">
+        <div class="site-shell footer-inner">
+            <p data-i18n="footer.copyright">© 2026 Jonathan Oh</p>
+            <div class="footer-links">
+                <a href="https://github.com/ohguitar58" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/jonathan-c-oh-38995641/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="#" data-email-link data-i18n="footer.email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var SHEET_ID = '1kbhWzENSqtZ2AC7etNZoU9dYOLKnUTe683_T197fuNQ';
+        var SHEET_GID = '1177656595';
+        var API_URL = 'https://script.google.com/macros/s/AKfycby9Pbn7f7tOXuR981EMJQIW5vteGWFna6b86w8NaOpJAli6CUWwDsJsh8L7Cii75RDI/exec';
+        var STORE = 'ohguitar58.commentKeys';
+
+        var form = document.getElementById('comment-form');
+        var statusEl = document.getElementById('comment-status');
+        var listEl = document.getElementById('comment-list');
+        var emptyEl = document.getElementById('comment-empty');
+        var submitBtn = document.getElementById('comment-submit');
+        var pending = [];       // just posted, not in the sheet feed yet
+        var published = [];
+        var editedLocal = {};   // id -> text, until the feed shows it
+        var deletedLocal = {};  // id -> true, until the feed drops it
+        var editingId = null;
+        var busyId = null;
+        var loadFailed = false;
+
+        function t(key) { return window.siteI18n ? window.siteI18n.translate(key) : key; }
+
+        function loadKeys() {
+            try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { return {}; }
+        }
+        function saveKey(id, key) {
+            var k = loadKeys(); k[id] = key;
+            try { localStorage.setItem(STORE, JSON.stringify(k)); } catch (e) {}
+        }
+        function dropKey(id) {
+            var k = loadKeys(); delete k[id];
+            try { localStorage.setItem(STORE, JSON.stringify(k)); } catch (e) {}
+        }
+        function randHex(bytes) {
+            var a = new Uint8Array(bytes);
+            (window.crypto || window.msCrypto).getRandomValues(a);
+            return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        }
+
+        function api(payload) {
+            return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })
+                .then(function (r) { return r.json(); })
+                .catch(function () { return { ok: false, error: 'network' }; });
+        }
+
+        function showStatus(key, isError) {
+            statusEl.textContent = t(key);
+            statusEl.className = 'comment-status show' + (isError ? ' error' : '');
+            statusEl.dataset.key = key;
+        }
+
+        function button(labelKey, cls, handler) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            if (cls) b.className = cls;
+            b.textContent = t(labelKey);
+            b.addEventListener('click', handler);
+            return b;
+        }
+
+        function render() {
+            listEl.textContent = '';
+            var keys = loadKeys();
+            var items = pending.map(function (p) { return { id: p.id, name: p.name, text: p.text, when: null, pending: true }; })
+                .concat(published.filter(function (c) { return !deletedLocal[c.id]; }));
+            items.forEach(function (c) {
+                var text = editedLocal[c.id] !== undefined ? editedLocal[c.id] : c.text;
+                var card = document.createElement('article');
+                card.className = 'comment-item' + (c.pending ? ' pending' : '');
+                var meta = document.createElement('div');
+                meta.className = 'comment-meta';
+                var who = c.name || t('comments.anonymous');
+                meta.textContent = who + ' · ' + (c.pending ? t('comments.justNow') : c.when) +
+                    ((c.edited || editedLocal[c.id] !== undefined) ? ' · ' + t('comments.edited') : '');
+                card.appendChild(meta);
+
+                var mine = c.id && keys[c.id];
+                if (mine && editingId === c.id) {
+                    var ta = document.createElement('textarea');
+                    ta.className = 'comment-edit';
+                    ta.maxLength = 2000;
+                    ta.value = text;
+                    card.appendChild(ta);
+                    var row = document.createElement('div');
+                    row.className = 'comment-actions';
+                    var save = button('comments.save', '', function () { doEdit(c.id, ta.value, save); });
+                    var cancel = button('comments.cancel', '', function () { editingId = null; render(); });
+                    row.appendChild(save); row.appendChild(cancel);
+                    card.appendChild(row);
+                } else {
+                    var body = document.createElement('p');
+                    body.className = 'comment-body';
+                    body.textContent = text;
+                    card.appendChild(body);
+                    if (mine) {
+                        var acts = document.createElement('div');
+                        acts.className = 'comment-actions';
+                        var eb = button('comments.edit', '', function () { editingId = c.id; render(); });
+                        var db = button('comments.delete', 'danger', function () { doDelete(c.id, db); });
+                        if (busyId === c.id) { eb.disabled = true; db.disabled = true; }
+                        acts.appendChild(eb); acts.appendChild(db);
+                        card.appendChild(acts);
+                    }
+                }
+                listEl.appendChild(card);
+            });
+            if (loadFailed && !items.length) {
+                emptyEl.textContent = t('comments.loadError');
+                emptyEl.hidden = false;
+            } else {
+                emptyEl.textContent = t('comments.empty');
+                emptyEl.hidden = items.length > 0;
+            }
+        }
+
+        function doEdit(id, newText, btn) {
+            newText = newText.trim();
+            if (!newText) return;
+            var key = loadKeys()[id];
+            if (!key) return;
+            btn.disabled = true;
+            btn.textContent = t('comments.saving');
+            api({ action: 'edit', id: id, key: key, text: newText }).then(function (res) {
+                if (res && res.ok) {
+                    editedLocal[id] = newText;
+                    var p = pending.filter(function (x) { return x.id === id; })[0];
+                    if (p) p.text = newText;
+                    editingId = null;
+                    showStatus('comments.editDone', false);
+                } else {
+                    showStatus('comments.actionError', true);
+                }
+                render();
+            });
+        }
+
+        function doDelete(id, btn) {
+            if (!window.confirm(t('comments.confirmDelete'))) return;
+            var key = loadKeys()[id];
+            if (!key) return;
+            busyId = id; render();
+            api({ action: 'delete', id: id, key: key }).then(function (res) {
+                busyId = null;
+                if (res && res.ok) {
+                    deletedLocal[id] = true;
+                    pending = pending.filter(function (x) { return x.id !== id; });
+                    dropKey(id);
+                    showStatus('comments.deleteDone', false);
+                } else {
+                    showStatus('comments.actionError', true);
+                }
+                render();
+            });
+        }
+
+        function loadComments() {
+            var cb = 'commentsCb' + Date.now();
+            var script = document.createElement('script');
+            window[cb] = function (resp) {
+                delete window[cb];
+                script.remove();
+                if (!resp || resp.status !== 'ok') { loadFailed = true; render(); return; }
+                loadFailed = false;
+                var rows = resp.table.rows || [];
+                published = rows.map(function (r) {
+                    var c = r.c || [];
+                    return {
+                        when: c[0] && (c[0].f || '') || '',
+                        name: c[1] && c[1].v ? String(c[1].v) : '',
+                        text: c[2] && c[2].v ? String(c[2].v) : '',
+                        id: c[3] && c[3].v ? String(c[3].v) : '',
+                        edited: !!(c[4] && c[4].v)
+                    };
+                }).filter(function (c) { return c.text; }).reverse();
+                var byId = {};
+                published.forEach(function (c) { if (c.id) byId[c.id] = c; });
+                // Drop local stand-ins once the sheet feed catches up.
+                pending = pending.filter(function (p) { return !byId[p.id]; });
+                Object.keys(editedLocal).forEach(function (id) {
+                    if (byId[id] && byId[id].text === editedLocal[id]) delete editedLocal[id];
+                });
+                Object.keys(deletedLocal).forEach(function (id) { if (!byId[id]) delete deletedLocal[id]; });
+                if (!editingId || !byId[editingId]) { if (!(editingId && pending.some(function (p) { return p.id === editingId; }))) editingId = null; }
+                render();
+            };
+            script.onerror = function () { delete window[cb]; script.remove(); loadFailed = true; render(); };
+            script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?headers=1&gid=' + SHEET_GID +
+                '&tqx=out:json;responseHandler:' + cb + '&_=' + Date.now();
+            document.head.appendChild(script);
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = form.elements.name.value.trim();
+            var text = form.elements.comment.value.trim();
+            if (!text) return;
+            submitBtn.disabled = true;
+            submitBtn.textContent = t('comments.sending');
+            var id = randHex(12), key = randHex(24);
+            api({ action: 'add', id: id, key: key, name: name, text: text }).then(function (res) {
+                if (res && res.ok) {
+                    saveKey(id, key);
+                    pending.unshift({ id: id, name: name, text: text });
+                    form.reset();
+                    showStatus('comments.thanks', false);
+                    render();
+                } else {
+                    showStatus('comments.error', true);
+                }
+                submitBtn.disabled = false;
+                submitBtn.textContent = t('comments.submit');
+            });
+        });
+
+        document.addEventListener('languagechange', function () {
+            if (statusEl.dataset.key) showStatus(statusEl.dataset.key, statusEl.classList.contains('error'));
+            submitBtn.textContent = t('comments.submit');
+            render();
+        });
+
+        // Email link built in the browser so the address is not plain text in the page source.
+        document.querySelectorAll('[data-email-link]').forEach(function (el) {
+            el.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                window.location.href = 'mail' + 'to:' + ['choh76', 'gmail.com'].join('@');
+            });
+        });
+
+        loadComments();
+        setInterval(loadComments, 60000);
+    })();
+    </script>
+</body>
+
+</html>
