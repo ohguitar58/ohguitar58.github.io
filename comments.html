@@ -43,6 +43,11 @@
         .comment-actions button.danger { color: #a12727; border-color: #e3b9b9; }
         .comment-actions button:disabled { opacity: 0.6; cursor: default; }
         .comment-edit { width: 100%; box-sizing: border-box; min-height: 90px; font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid #c9ced6; border-radius: 8px; resize: vertical; }
+        .comment-replies { display: grid; gap: 10px; margin: 12px 0 0 22px; padding-left: 14px; border-left: 3px solid #d7e6dc; }
+        .comment-item.reply { background: #fafbfc; padding: 10px 14px; }
+        .reply-form { display: grid; gap: 8px; margin-top: 12px; }
+        .reply-form input, .reply-form textarea { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid #c9ced6; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        .reply-form textarea { min-height: 80px; resize: vertical; }
         .comment-note { max-width: 640px; font-size: 0.9rem; opacity: 0.7; margin: 10px 0 0; }
     </style>
     <script src="js/i18n.js" defer></script>
@@ -109,6 +114,18 @@
         var SHEET_GID = '1177656595';
         var API_URL = 'https://script.google.com/macros/s/AKfycby9Pbn7f7tOXuR981EMJQIW5vteGWFna6b86w8NaOpJAli6CUWwDsJsh8L7Cii75RDI/exec';
         var STORE = 'ohguitar58.commentKeys';
+        // Which StoryMap link brought the reader here (comments.html?from=short-id). Kept for the visit, sent only with new posts.
+        var SOURCE = (function () {
+            var v = '';
+            try { v = new URLSearchParams(window.location.search).get('from') || ''; } catch (e) {}
+            v = v.trim();
+            if (!/^[A-Za-z0-9_-]{1,40}$/.test(v)) v = '';
+            try {
+                if (v) sessionStorage.setItem('ohguitar58.commentSource', v);
+                else v = sessionStorage.getItem('ohguitar58.commentSource') || '';
+            } catch (e) {}
+            return /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : '';
+        })();
 
         var form = document.getElementById('comment-form');
         var statusEl = document.getElementById('comment-status');
@@ -120,6 +137,8 @@
         var editedLocal = {};   // id -> text, until the feed shows it
         var deletedLocal = {};  // id -> true, until the feed drops it
         var editingId = null;
+        var replyingId = null;
+        var replyDraft = {};
         var busyId = null;
         var loadFailed = false;
 
@@ -163,59 +182,131 @@
             return b;
         }
 
+        function buildCard(c, keys, isReply) {
+            var text = editedLocal[c.id] !== undefined ? editedLocal[c.id] : c.text;
+            var card = document.createElement('article');
+            card.className = 'comment-item' + (isReply ? ' reply' : '') + (c.pending ? ' pending' : '');
+            var meta = document.createElement('div');
+            meta.className = 'comment-meta';
+            var who = c.name || t('comments.anonymous');
+            meta.textContent = who + ' · ' + (c.pending ? t('comments.justNow') : c.when) +
+                ((c.edited || editedLocal[c.id] !== undefined) ? ' · ' + t('comments.edited') : '');
+            card.appendChild(meta);
+
+            var mine = c.id && keys[c.id];
+            if (mine && editingId === c.id) {
+                var ta = document.createElement('textarea');
+                ta.className = 'comment-edit';
+                ta.maxLength = 2000;
+                ta.value = text;
+                card.appendChild(ta);
+                var row = document.createElement('div');
+                row.className = 'comment-actions';
+                var save = button('comments.save', '', function () { doEdit(c.id, ta.value, save); });
+                var cancel = button('comments.cancel', '', function () { editingId = null; render(); });
+                row.appendChild(save); row.appendChild(cancel);
+                card.appendChild(row);
+            } else {
+                var body = document.createElement('p');
+                body.className = 'comment-body';
+                body.textContent = text;
+                card.appendChild(body);
+                var acts = document.createElement('div');
+                acts.className = 'comment-actions';
+                if (!isReply && c.id) {
+                    acts.appendChild(button('comments.reply', '', function () { replyingId = (replyingId === c.id ? null : c.id); render(); }));
+                }
+                if (mine) {
+                    var eb = button('comments.edit', '', function () { editingId = c.id; render(); });
+                    var db = button('comments.delete', 'danger', function () { doDelete(c.id, db); });
+                    if (busyId === c.id) { eb.disabled = true; db.disabled = true; }
+                    acts.appendChild(eb); acts.appendChild(db);
+                }
+                if (acts.childNodes.length) card.appendChild(acts);
+            }
+            return card;
+        }
+
+        function buildReplyForm(parentId) {
+            var f = document.createElement('form');
+            f.className = 'reply-form';
+            var nm = document.createElement('input');
+            nm.type = 'text'; nm.maxLength = 60; nm.placeholder = t('comments.name');
+            nm.value = replyDraft.name || '';
+            var ta = document.createElement('textarea');
+            ta.maxLength = 2000; ta.required = true; ta.placeholder = t('comments.replyPlaceholder');
+            ta.value = replyDraft.text || '';
+            nm.addEventListener('input', function () { replyDraft.name = nm.value; });
+            ta.addEventListener('input', function () { replyDraft.text = ta.value; });
+            var row = document.createElement('div');
+            row.className = 'comment-actions';
+            var send = document.createElement('button');
+            send.type = 'submit'; send.textContent = t('comments.replySend');
+            var cancel = button('comments.cancel', '', function () { replyingId = null; replyDraft = {}; render(); });
+            row.appendChild(send); row.appendChild(cancel);
+            f.appendChild(nm); f.appendChild(ta); f.appendChild(row);
+            f.addEventListener('submit', function (e) { e.preventDefault(); doReply(parentId, nm.value, ta.value, send); });
+            return f;
+        }
+
         function render() {
             listEl.textContent = '';
             var keys = loadKeys();
-            var items = pending.map(function (p) { return { id: p.id, name: p.name, text: p.text, when: null, pending: true }; })
+            var pendIds = {};
+            pending.forEach(function (p) { pendIds[p.id] = true; });
+            var all = pending.map(function (p) { return { id: p.id, name: p.name, text: p.text, parent: p.parent || '', when: null, pending: true }; })
                 .concat(published.filter(function (c) { return !deletedLocal[c.id]; }));
-            items.forEach(function (c) {
-                var text = editedLocal[c.id] !== undefined ? editedLocal[c.id] : c.text;
-                var card = document.createElement('article');
-                card.className = 'comment-item' + (c.pending ? ' pending' : '');
-                var meta = document.createElement('div');
-                meta.className = 'comment-meta';
-                var who = c.name || t('comments.anonymous');
-                meta.textContent = who + ' · ' + (c.pending ? t('comments.justNow') : c.when) +
-                    ((c.edited || editedLocal[c.id] !== undefined) ? ' · ' + t('comments.edited') : '');
-                card.appendChild(meta);
-
-                var mine = c.id && keys[c.id];
-                if (mine && editingId === c.id) {
-                    var ta = document.createElement('textarea');
-                    ta.className = 'comment-edit';
-                    ta.maxLength = 2000;
-                    ta.value = text;
-                    card.appendChild(ta);
-                    var row = document.createElement('div');
-                    row.className = 'comment-actions';
-                    var save = button('comments.save', '', function () { doEdit(c.id, ta.value, save); });
-                    var cancel = button('comments.cancel', '', function () { editingId = null; render(); });
-                    row.appendChild(save); row.appendChild(cancel);
-                    card.appendChild(row);
-                } else {
-                    var body = document.createElement('p');
-                    body.className = 'comment-body';
-                    body.textContent = text;
-                    card.appendChild(body);
-                    if (mine) {
-                        var acts = document.createElement('div');
-                        acts.className = 'comment-actions';
-                        var eb = button('comments.edit', '', function () { editingId = c.id; render(); });
-                        var db = button('comments.delete', 'danger', function () { doDelete(c.id, db); });
-                        if (busyId === c.id) { eb.disabled = true; db.disabled = true; }
-                        acts.appendChild(eb); acts.appendChild(db);
-                        card.appendChild(acts);
-                    }
+            var tops = all.filter(function (c) { return !c.parent; });
+            var topIds = {};
+            tops.forEach(function (c) { if (c.id) topIds[c.id] = true; });
+            var kids = {};
+            all.forEach(function (c) {
+                if (c.parent && topIds[c.parent] && !deletedLocal[c.parent]) { (kids[c.parent] = kids[c.parent] || []).push(c); }
+            });
+            // Replies read oldest first. Pending replies were unshifted, so they come first in `all`; put them last.
+            Object.keys(kids).forEach(function (pid) {
+                var pend = kids[pid].filter(function (c) { return c.pending; }).reverse();
+                var pub = kids[pid].filter(function (c) { return !c.pending; }).reverse();
+                kids[pid] = pub.concat(pend);
+            });
+            tops.forEach(function (c) {
+                var card = buildCard(c, keys, false);
+                var rs = c.id && kids[c.id];
+                if (rs && rs.length) {
+                    var wrap = document.createElement('div');
+                    wrap.className = 'comment-replies';
+                    rs.forEach(function (r) { wrap.appendChild(buildCard(r, keys, true)); });
+                    card.appendChild(wrap);
                 }
+                if (replyingId === c.id) card.appendChild(buildReplyForm(c.id));
                 listEl.appendChild(card);
             });
-            if (loadFailed && !items.length) {
+            if (loadFailed && !tops.length) {
                 emptyEl.textContent = t('comments.loadError');
                 emptyEl.hidden = false;
             } else {
                 emptyEl.textContent = t('comments.empty');
-                emptyEl.hidden = items.length > 0;
+                emptyEl.hidden = tops.length > 0;
             }
+        }
+
+        function doReply(parentId, name, text, btn) {
+            name = name.trim(); text = text.trim();
+            if (!text) return;
+            btn.disabled = true;
+            btn.textContent = t('comments.sending');
+            var id = randHex(12), key = randHex(24);
+            api({ action: 'add', id: id, key: key, name: name, text: text, parent: parentId, source: SOURCE }).then(function (res) {
+                if (res && res.ok) {
+                    saveKey(id, key);
+                    pending.unshift({ id: id, name: name, text: text, parent: parentId });
+                    replyingId = null; replyDraft = {};
+                    showStatus('comments.replyDone', false);
+                } else {
+                    showStatus('comments.replyError', true);
+                }
+                render();
+            });
         }
 
         function doEdit(id, newText, btn) {
@@ -248,6 +339,9 @@
                 busyId = null;
                 if (res && res.ok) {
                     deletedLocal[id] = true;
+                    published.forEach(function (c) { if (c.parent === id) { deletedLocal[c.id] = true; dropKey(c.id); } });
+                    pending.forEach(function (p) { if (p.parent === id) dropKey(p.id); });
+                    pending = pending.filter(function (x) { return x.parent !== id; });
                     pending = pending.filter(function (x) { return x.id !== id; });
                     dropKey(id);
                     showStatus('comments.deleteDone', false);
@@ -274,7 +368,8 @@
                         name: c[1] && c[1].v ? String(c[1].v) : '',
                         text: c[2] && c[2].v ? String(c[2].v) : '',
                         id: c[3] && c[3].v ? String(c[3].v) : '',
-                        edited: !!(c[4] && c[4].v)
+                        edited: !!(c[4] && c[4].v),
+                        parent: c[5] && c[5].v ? String(c[5].v) : ''
                     };
                 }).filter(function (c) { return c.text; }).reverse();
                 var byId = {};
@@ -302,7 +397,7 @@
             submitBtn.disabled = true;
             submitBtn.textContent = t('comments.sending');
             var id = randHex(12), key = randHex(24);
-            api({ action: 'add', id: id, key: key, name: name, text: text }).then(function (res) {
+            api({ action: 'add', id: id, key: key, name: name, text: text, source: SOURCE }).then(function (res) {
                 if (res && res.ok) {
                     saveKey(id, key);
                     pending.unshift({ id: id, name: name, text: text });
