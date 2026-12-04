@@ -126,7 +126,18 @@ const translations = {
         'comments.empty': 'No comments yet. Be the first.',
         'comments.loadError': 'Comments could not be loaded right now.',
         'comments.justNow': 'Just now (shown only to you until it is published)',
-        'comments.anonymous': 'Anonymous'
+        'comments.anonymous': 'Anonymous',
+        'comments.ownNote': 'You can edit or delete your own comment from the same browser you posted it with.',
+        'comments.edit': 'Edit',
+        'comments.delete': 'Delete',
+        'comments.save': 'Save',
+        'comments.cancel': 'Cancel',
+        'comments.saving': 'Saving...',
+        'comments.edited': 'edited',
+        'comments.confirmDelete': 'Delete this comment? This cannot be undone.',
+        'comments.editDone': 'Your comment was updated. Everyone will see the change in about 5 minutes.',
+        'comments.deleteDone': 'Your comment was deleted.',
+        'comments.actionError': 'Sorry, that did not work. Please try again.'
     },
     ko: {
         'language.change': '언어 변경',
@@ -255,7 +266,18 @@ const translations = {
         'comments.empty': '아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.',
         'comments.loadError': '지금은 댓글을 불러올 수 없습니다.',
         'comments.justNow': '방금 (게시되기 전까지 본인에게만 보입니다)',
-        'comments.anonymous': '익명'
+        'comments.anonymous': '익명',
+        'comments.ownNote': '댓글을 남긴 같은 브라우저에서 본인 댓글을 수정하거나 삭제할 수 있습니다.',
+        'comments.edit': '수정',
+        'comments.delete': '삭제',
+        'comments.save': '저장',
+        'comments.cancel': '취소',
+        'comments.saving': '저장 중...',
+        'comments.edited': '수정됨',
+        'comments.confirmDelete': '이 댓글을 삭제할까요? 되돌릴 수 없습니다.',
+        'comments.editDone': '댓글이 수정되었습니다. 모두에게 반영되기까지 약 5분 걸립니다.',
+        'comments.deleteDone': '댓글이 삭제되었습니다.',
+        'comments.actionError': '죄송합니다. 처리하지 못했습니다. 다시 시도해 주세요.'
     }
 };
 
