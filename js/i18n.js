@@ -137,7 +137,12 @@ const translations = {
         'comments.confirmDelete': 'Delete this comment? This cannot be undone.',
         'comments.editDone': 'Your comment was updated. Everyone will see the change in about 5 minutes.',
         'comments.deleteDone': 'Your comment was deleted.',
-        'comments.actionError': 'Sorry, that did not work. Please try again.'
+        'comments.actionError': 'Sorry, that did not work. Please try again.',
+        'comments.reply': 'Reply',
+        'comments.replySend': 'Post reply',
+        'comments.replyPlaceholder': 'Write a reply',
+        'comments.replyDone': 'Your reply was added. It will appear for everyone in about 5 minutes.',
+        'comments.replyError': 'Sorry, the reply could not be sent. Please try again.'
     },
     ko: {
         'language.change': '언어 변경',
@@ -277,7 +282,12 @@ const translations = {
         'comments.confirmDelete': '이 댓글을 삭제할까요? 되돌릴 수 없습니다.',
         'comments.editDone': '댓글이 수정되었습니다. 모두에게 반영되기까지 약 5분 걸립니다.',
         'comments.deleteDone': '댓글이 삭제되었습니다.',
-        'comments.actionError': '죄송합니다. 처리하지 못했습니다. 다시 시도해 주세요.'
+        'comments.actionError': '죄송합니다. 처리하지 못했습니다. 다시 시도해 주세요.',
+        'comments.reply': '답글',
+        'comments.replySend': '답글 남기기',
+        'comments.replyPlaceholder': '답글을 입력하세요',
+        'comments.replyDone': '답글이 등록되었습니다. 모두에게 보이기까지 약 5분 걸립니다.',
+        'comments.replyError': '죄송합니다. 답글을 보내지 못했습니다. 다시 시도해 주세요.'
     }
 };
 
