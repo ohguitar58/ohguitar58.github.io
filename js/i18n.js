@@ -304,6 +304,7 @@ const languageControl = `
     </details>`;
 
 function getPreferredLanguage() {
+    const urlLang = new URLSearchParams(location.search).get('lang'); if (urlLang === 'en' || urlLang === 'ko') localStorage.setItem('site-language', urlLang);
     const savedLanguage = localStorage.getItem('site-language');
     return savedLanguage === 'en' ? 'en' : 'ko';
 }
