@@ -170,6 +170,16 @@
         .bg-table td a:hover { text-decoration: underline; }
         .bg-table-note { margin-top: 18px; }
         @media (max-width: 720px) { .bg-table { font-size: 0.85rem; } .bg-table th, .bg-table td { padding: 9px 8px; } }
+        @media (max-width: 720px) {
+            .bg-table thead { display: none; }
+            .bg-table, .bg-table tbody { display: block; }
+            .bg-table tr { display: grid; grid-template-columns: 2em 1fr; column-gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--home-border); }
+            .bg-table td { border: 0; padding: 2px 0; }
+            .bg-table td:nth-child(1) { grid-column: 1; grid-row: 1; }
+            .bg-table td:nth-child(2) { grid-column: 2; }
+            .bg-table td:nth-child(3) { grid-column: 2; font-size: 0.8rem; }
+            .bg-table td:nth-child(4) { grid-column: 2; }
+        }
 
         /* Light theme: only this landing page uses it; the rest of the site stays dark */
         body.site-page {
@@ -221,34 +231,6 @@
                 width="2048" height="1152">
         </section>
 
-        <section class="site-shell bg-section" aria-labelledby="stories">
-            <p class="eyebrow" id="stories">StoryMap Series · 스토리맵 시리즈</p>
-            <h2>Meet each story on the map</h2>
-            <p class="lead">Bible Geography Briefings built with ArcGIS StoryMaps. The Korean and English versions are kept as separate collections.</p>
-
-            <div class="bg-cards">
-                <!-- Only the two collections are linked here (Jonathan's request, 2026-11-27). The per-story table lives in the storylist section below (Jonathan's approval, 2026-12-07) - add new briefings at the top of the table with the next number. -->
-                <article class="bg-card">
-                    <div class="kicker">Collection · 컬렉션</div>
-                    <h3>Jonathan's Bible Geography</h3>
-                    <div class="verse">English collection · English 컬렉션</div>
-                    <p class="desc">Catch up on every English StoryMap briefing published so far, all in one place.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://storymaps.arcgis.com/collections/a1ebc6ee9504430b8891c935cc09cff6">Open the English collection</a>
-                    </div>
-                </article>
-                <article class="bg-card">
-                    <div class="kicker">Collection · 컬렉션</div>
-                    <h3>조나단의 성경지리</h3>
-                    <div class="verse">Korean collection · 한국어 컬렉션</div>
-                    <p class="desc">The same briefings in Korean, kept as a separate collection.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://storymaps.arcgis.com/collections/62470e18e0ae4a0e959da10c976a6446">Open the Korean collection</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
 
         <section class="site-shell bg-section" aria-labelledby="storylist">
             <p class="eyebrow" id="storylist">StoryMap List · 스토리맵 목록</p>
@@ -268,7 +250,6 @@
                     <tr><td>1</td><td><a href="https://storymaps.arcgis.com/stories/f2f38bd2e4ed46c88898d24dc395b694">Leaving Ephesus</a></td><td>Ephesians 6:19–24</td><td>Paul's farewell to the Ephesian church, read in the land and history of Ephesus. The first briefing.</td></tr>
                 </tbody>
             </table>
-            <p class="bg-footer-note bg-table-note">Full collections: <a href="https://storymaps.arcgis.com/collections/a1ebc6ee9504430b8891c935cc09cff6">English collection</a> · <a href="https://storymaps.arcgis.com/collections/62470e18e0ae4a0e959da10c976a6446">Korean collection</a></p>
         </section>
 
         <section class="site-shell bg-section" aria-labelledby="maps">
@@ -276,36 +257,19 @@
             <h2>Maps you can click through</h2>
             <p class="lead">Zoom in and click through the places and routes from the StoryMaps.</p>
 
-            <div class="bg-cards">
-                <!-- MAP CARD TEMPLATE: copy this article block for each new map; update title, blurb and link; add the same card to ../index.html too. -->
-                <article class="bg-card">
-                    <div class="kicker">Map · 지도</div>
-                    <h3>Historical Places of Hosea's Era</h3>
-                    <div class="verse">호세아 시대의 역사적 장소들</div>
-                    <p class="desc">Explore the key places of Hosea's era on a present-day map, with photos and descriptions.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://ohguitar58.github.io/hosea-map/">Open the map</a>
-                    </div>
-                </article>
-                <article class="bg-card">
-                    <div class="kicker">Map · 지도</div>
-                    <h3>Call Him Jezreel 1 · Jezreel Valley &amp; Kishon River</h3>
-                    <div class="verse">이스르엘이라 하라 1 · 이스르엘 골짜기와 기솜강</div>
-                    <p class="desc">Explore the key places of the Jezreel Valley and the Kishon River on a present-day map, with photos and descriptions.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://ohguitar58.github.io/Jezreel_WebApp/">Open the map</a>
-                    </div>
-                </article>
-                <article class="bg-card">
-                    <div class="kicker">Map · 지도</div>
-                    <h3>Call Him Jezreel 2 · Jehu's Way</h3>
-                    <div class="verse">이스르엘이라 하라 2 · 예후의 행보</div>
-                    <p class="desc">Trace Jehu's journey and Ahaziah's flight, and walk through the events of the Jezreel Valley on the map.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://ohguitar58.github.io/jezreel-map/">Open the map</a>
-                    </div>
-                </article>
-            </div>
+            <table class="bg-table">
+                <thead>
+                    <tr><th>No.</th><th>Title</th><th>Passage</th><th>About</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>5</td><td><a href="https://ohguitar58.github.io/abraham-pastoral-map/">Abraham's Pastoral Places and Pastoral Areas Today</a></td><td>Genesis 12-26</td><td>Compare the places where Abraham and Lot lived with the areas where sheep and goats are herded today.</td></tr>
+                    <tr><td>4</td><td><a href="https://ohguitar58.github.io/jezreel3-map/">Call Him Jezreel 3 · Josiah at Megiddo</a></td><td>Hosea 1:3-5 (background: 2 Kings 23:29; 2 Chronicles 35:20)</td><td>Follow Neco's march of 609 BC (schematic route) from Egypt to Megiddo and Carchemish on the map.</td></tr>
+                    <tr><td>3</td><td><a href="https://ohguitar58.github.io/jezreel-map/">Call Him Jezreel 2 · Jehu's Way</a></td><td>Hosea 1:3-5 (background: 2 Kings 9-10)</td><td>Trace Jehu's journey and Ahaziah's flight through the events of the Jezreel Valley on the map.</td></tr>
+                    <tr><td>2</td><td><a href="https://ohguitar58.github.io/Jezreel_WebApp/">Call Him Jezreel 1 · Jezreel Valley &amp; Kishon River</a></td><td>Hosea 1:3-5</td><td>Explore the key places of the Jezreel Valley and the Kishon River, with photos and descriptions.</td></tr>
+                    <tr><td>1</td><td><a href="https://ohguitar58.github.io/hosea-map/">Historical Places of Hosea's Era</a></td><td>Hosea 1:1-2</td><td>Explore the key places of Hosea's era on a present-day map, with photos and descriptions.</td></tr>
+                </tbody>
+            </table>
+            <!-- 새 지도가 나오면 표 맨 위에 번호를 이어서 추가 (en/index.html에도 동일하게) / Add new maps at the top of this table with the next number (and in the other language page too). -->
         </section>
     </main>
 
