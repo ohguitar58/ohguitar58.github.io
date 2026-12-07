@@ -171,6 +171,16 @@
         .bg-table td a:hover { text-decoration: underline; }
         .bg-table-note { margin-top: 18px; }
         @media (max-width: 720px) { .bg-table { font-size: 0.85rem; } .bg-table th, .bg-table td { padding: 9px 8px; } }
+        @media (max-width: 720px) {
+            .bg-table thead { display: none; }
+            .bg-table, .bg-table tbody { display: block; }
+            .bg-table tr { display: grid; grid-template-columns: 2em 1fr; column-gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--home-border); }
+            .bg-table td { border: 0; padding: 2px 0; }
+            .bg-table td:nth-child(1) { grid-column: 1; grid-row: 1; }
+            .bg-table td:nth-child(2) { grid-column: 2; }
+            .bg-table td:nth-child(3) { grid-column: 2; font-size: 0.8rem; }
+            .bg-table td:nth-child(4) { grid-column: 2; }
+        }
 
         /* Light theme: only this landing page uses it; the rest of the site stays dark */
         body.site-page {
@@ -222,34 +232,6 @@
                 width="2048" height="1152">
         </section>
 
-        <section class="site-shell bg-section" aria-labelledby="stories">
-            <p class="eyebrow" id="stories">StoryMap Series · 스토리맵 시리즈</p>
-            <h2>이야기를 지도 위에서 만나다</h2>
-            <p class="lead">ArcGIS StoryMaps로 만든 성경 지리 브리핑입니다. 한국어와 English 버전이 따로 있습니다.</p>
-
-            <div class="bg-cards">
-                <!-- 컬렉션 두 개만 링크 (조나단 요청, 2026-11-27). 개별 스토리맵 목록 표는 아래 storylist 섹션에 추가됨 (조나단 승인, 2026-12-07). 새 브리핑이 나오면 표 맨 위에 번호를 이어서 추가. -->
-                <article class="bg-card">
-                    <div class="kicker">컬렉션 · Collection</div>
-                    <h3>조나단의 성경지리</h3>
-                    <div class="verse">한국어 컬렉션 · Korean collection</div>
-                    <p class="desc">지금까지 발행된 한국어 스토리맵 전체를 한곳에서 이어서 볼 수 있습니다.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://storymaps.arcgis.com/collections/62470e18e0ae4a0e959da10c976a6446">한국어 컬렉션 열기</a>
-                    </div>
-                </article>
-                <article class="bg-card">
-                    <div class="kicker">컬렉션 · Collection</div>
-                    <h3>Jonathan's Bible Geography</h3>
-                    <div class="verse">English 컬렉션 · English collection</div>
-                    <p class="desc">같은 브리핑의 영어 버전을 별도 컬렉션에 모아 두었습니다.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://storymaps.arcgis.com/collections/a1ebc6ee9504430b8891c935cc09cff6">English 컬렉션 열기</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
 
         <section class="site-shell bg-section" aria-labelledby="storylist">
             <p class="eyebrow" id="storylist">StoryMap List · 스토리맵 목록</p>
@@ -269,7 +251,6 @@
                     <tr><td>1</td><td><a href="https://storymaps.arcgis.com/stories/202e563effae48e8a0fdffe95bdfcde6">에베소를 떠나며</a></td><td>에베소서 6:19–24</td><td>에베소 교회에 보내는 바울의 마지막 인사를 에베소의 땅과 역사 속에서 읽는 첫 브리핑입니다.</td></tr>
                 </tbody>
             </table>
-            <p class="bg-footer-note bg-table-note">전체 모음: <a href="https://storymaps.arcgis.com/collections/62470e18e0ae4a0e959da10c976a6446">한국어 컬렉션</a> · <a href="https://storymaps.arcgis.com/collections/a1ebc6ee9504430b8891c935cc09cff6">English 컬렉션</a></p>
         </section>
 
         <section class="site-shell bg-section" aria-labelledby="maps">
@@ -277,36 +258,19 @@
             <h2>직접 눌러 보는 지도</h2>
             <p class="lead">스토리맵에 나오는 장소와 경로를 직접 확대하고 눌러 볼 수 있는 지도입니다.</p>
 
-            <div class="bg-cards">
-                <!-- MAP CARD TEMPLATE: 새 지도가 나오면 이 article 블록을 복사해 제목/설명/링크만 바꿔 맨 뒤에 추가 (en/index.html에도 동일하게). -->
-                <article class="bg-card">
-                    <div class="kicker">지도 · Map</div>
-                    <h3>호세아 시대의 역사적 장소들</h3>
-                    <div class="verse">Historical Places of Hosea's Era</div>
-                    <p class="desc">호세아 시대의 주요 장소들을 오늘의 지도 위에서 사진과 설명과 함께 찾아볼 수 있습니다.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://ohguitar58.github.io/hosea-map/">지도 열기</a>
-                    </div>
-                </article>
-                <article class="bg-card">
-                    <div class="kicker">지도 · Map</div>
-                    <h3>이스르엘이라 하라 1 · 이스르엘 골짜기와 기솜강</h3>
-                    <div class="verse">Call Him Jezreel 1 · Jezreel Valley &amp; Kishon River</div>
-                    <p class="desc">이스르엘 골짜기와 기솜강 유역의 주요 장소들을 오늘의 지도 위에서 사진과 설명과 함께 찾아볼 수 있습니다.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://ohguitar58.github.io/Jezreel_WebApp/">지도 열기</a>
-                    </div>
-                </article>
-                <article class="bg-card">
-                    <div class="kicker">지도 · Map</div>
-                    <h3>이스르엘이라 하라 2 · 예후의 행보</h3>
-                    <div class="verse">Call Him Jezreel 2 · Jehu's Way</div>
-                    <p class="desc">예후의 행보와 아하시야의 도주 경로를 따라가며 이스르엘 골짜기의 사건을 지도로 살펴봅니다.</p>
-                    <div class="btnrow">
-                        <a class="btn solid" href="https://ohguitar58.github.io/jezreel-map/">지도 열기</a>
-                    </div>
-                </article>
-            </div>
+            <table class="bg-table">
+                <thead>
+                    <tr><th>번호</th><th>제목</th><th>본문</th><th>소개</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>5</td><td><a href="https://ohguitar58.github.io/abraham-pastoral-map/">아브라함의 목축 장소와 오늘의 목축 지역</a></td><td>창세기 12-26장</td><td>아브라함과 롯이 머문 장소들과, 오늘날 양과 염소를 치는 지역을 한 지도에서 비교해 봅니다.</td></tr>
+                    <tr><td>4</td><td><a href="https://ohguitar58.github.io/jezreel3-map/">이스르엘이라 하라 3 · 요시야와 므깃도</a></td><td>호세아 1:3-5 (배경: 열왕기하 23:29, 역대하 35:20)</td><td>주전 609년 느고의 진군 경로(개략)를 따라 애굽, 므깃도, 갈그미스를 지도로 살펴봅니다.</td></tr>
+                    <tr><td>3</td><td><a href="https://ohguitar58.github.io/jezreel-map/">이스르엘이라 하라 2 · 예후의 행보</a></td><td>호세아 1:3-5 (배경: 열왕기하 9-10장)</td><td>예후의 행보와 아하시야의 도주 경로를 따라가며 이스르엘 골짜기의 사건을 지도로 살펴봅니다.</td></tr>
+                    <tr><td>2</td><td><a href="https://ohguitar58.github.io/Jezreel_WebApp/">이스르엘이라 하라 1 · 이스르엘 골짜기와 기솜강</a></td><td>호세아 1:3-5</td><td>이스르엘 골짜기와 기솜강 유역의 주요 장소들을 사진과 설명과 함께 찾아볼 수 있습니다.</td></tr>
+                    <tr><td>1</td><td><a href="https://ohguitar58.github.io/hosea-map/">호세아 시대의 역사적 장소들</a></td><td>호세아 1:1-2</td><td>호세아 시대의 주요 장소들을 오늘의 지도 위에서 사진과 설명과 함께 찾아볼 수 있습니다.</td></tr>
+                </tbody>
+            </table>
+            <!-- 새 지도가 나오면 표 맨 위에 번호를 이어서 추가 (en/index.html에도 동일하게) / Add new maps at the top of this table with the next number (and in the other language page too). -->
         </section>
     </main>
 
