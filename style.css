@@ -356,8 +356,8 @@ html[lang="ko"] .project-detail-content h3 {
 }
 
 .home-hero {
-    min-height: 680px;
-    padding-block: 112px 90px;
+    min-height: 440px;
+    padding-block: 64px 56px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
     align-items: end;
@@ -915,8 +915,12 @@ html[lang="ko"] .project-detail-content h3 {
     border-top: 0;
 }
 
+.compact-contact-section {
+    padding-block: 40px;
+}
+
 .compact-contact-section > .eyebrow {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
 }
 
 .contact-section .section-heading h2 {
@@ -1014,8 +1018,8 @@ html[lang="ko"] .project-detail-content h3 {
 }
 
 .contact-row {
-    min-height: 108px;
-    padding: 25px 4px;
+    min-height: 72px;
+    padding: 14px 4px;
     display: grid;
     grid-template-columns: 160px minmax(0, 1fr) 30px;
     align-items: center;
