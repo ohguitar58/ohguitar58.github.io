@@ -813,10 +813,11 @@ html[lang="ko"] .project-detail-content h3 {
 }
 
 .profile-section {
-    display: grid;
-    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(60px, 9vw, 130px);
+    display: block;
+}
+
+.profile-copy {
+    max-width: 760px;
 }
 
 .profile-image-wrap {
