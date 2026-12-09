@@ -380,7 +380,7 @@ html[lang="ko"] .project-detail-content h3 {
     margin: 0;
     color: var(--home-text);
     font-family: 'Poppins', sans-serif;
-    font-size: clamp(71.7px, 5.6vw, 145.6px);
+    font-size: clamp(44px, 3.2vw, 62px);
     font-style: normal;
     font-weight: 500;
     line-height: 0.99;
@@ -494,7 +494,7 @@ html[lang="ko"] .project-detail-content h3 {
     margin: 0;
     color: var(--home-text);
     font-family: 'Poppins', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.045em;
@@ -850,7 +850,7 @@ html[lang="ko"] .project-detail-content h3 {
     margin: 0 0 32px;
     color: var(--home-text);
     font-family: 'Poppins', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
     font-weight: 500;
     line-height: 1.16;
     letter-spacing: -0.048em;
