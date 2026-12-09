@@ -282,87 +282,41 @@ li a:hover {
     background: var(--home-accent);
 }
 
-.language-switcher {
-    position: relative;
+.lang-pills {
+    display: flex;
+    gap: 10px;
     flex: 0 0 auto;
 }
 
-.language-switcher summary {
-    min-width: 66px;
-    min-height: 38px;
-    padding: 7px 9px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+.lang-pills button {
+    display: inline-block;
+    padding: 7px 16px;
     border: 1px solid var(--home-border);
     border-radius: 999px;
-    color: var(--home-muted);
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    list-style: none;
-}
-
-.language-switcher summary::-webkit-details-marker {
-    display: none;
-}
-
-.language-switcher summary:hover,
-.language-switcher[open] summary {
-    border-color: var(--home-accent);
-    color: var(--home-text);
-}
-
-.language-switcher summary:focus-visible,
-.language-switcher button:focus-visible {
-    outline: 2px solid var(--home-accent);
-    outline-offset: 3px;
-}
-
-.language-switcher svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-}
-
-.language-switcher:not([open]) .language-menu {
-    display: none;
-}
-
-.language-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 20;
-    min-width: 116px;
-    padding: 5px;
-    display: grid;
-    border: 1px solid var(--home-border);
-    border-radius: 8px;
-    background: var(--home-surface);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
-}
-
-.language-menu button {
-    padding: 8px 10px;
-    border: 0;
-    border-radius: 4px;
     background: transparent;
     color: var(--home-muted);
     font: inherit;
-    font-size: 0.75rem;
-    text-align: left;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
 }
 
-.language-menu button:hover,
-.language-menu button[aria-pressed="true"] {
-    background: var(--home-accent-dark);
+.lang-pills button.on {
+    background: var(--home-accent);
+    border-color: var(--home-accent);
+    color: #08100d;
+    font-weight: 700;
+}
+
+.lang-pills button:not(.on):hover {
     color: var(--home-text);
+}
+
+.lang-pills button:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
 }
 
 html[lang="ko"] body,
