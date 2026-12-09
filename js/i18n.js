@@ -292,16 +292,10 @@ const translations = {
 };
 
 const languageControl = `
-    <details class="language-switcher">
-        <summary data-i18n-aria-label="language.change">
-            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5S14.3 18.1 12 20.5C9.7 18.1 8.5 15.3 8.5 12S9.7 5.9 12 3.5Z"></path></svg>
-            <span class="language-current">EN</span>
-        </summary>
-        <div class="language-menu" role="group" data-i18n-aria-label="language.change">
-            <button type="button" data-language-option="en" lang="en" data-i18n="language.english">English</button>
-            <button type="button" data-language-option="ko" lang="ko" data-i18n="language.korean">한국어</button>
-        </div>
-    </details>`;
+    <div class="lang-pills" role="group" data-i18n-aria-label="language.change">
+        <button type="button" data-language-option="ko" lang="ko">한국어</button>
+        <button type="button" data-language-option="en" lang="en">EN</button>
+    </div>`;
 
 function getPreferredLanguage() {
     const urlLang = new URLSearchParams(location.search).get('lang'); if (urlLang === 'en' || urlLang === 'ko') localStorage.setItem('site-language', urlLang);
@@ -334,11 +328,10 @@ function applyLanguage(language) {
         element.setAttribute('content', translate(element.dataset.i18nContent, language));
     });
     document.title = translate(document.documentElement.dataset.i18nTitle, language);
-    document.querySelectorAll('.language-current').forEach((element) => {
-        element.textContent = language === 'ko' ? '한국어' : 'EN';
-    });
     document.querySelectorAll('[data-language-option]').forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.languageOption === language));
+        const isCurrent = button.dataset.languageOption === language;
+        button.setAttribute('aria-pressed', String(isCurrent));
+        button.classList.toggle('on', isCurrent);
     });
     document.dispatchEvent(new CustomEvent('languagechange', { detail: { language } }));
 }
@@ -354,7 +347,6 @@ function initializeLanguage() {
         const language = option.dataset.languageOption;
         localStorage.setItem('site-language', language);
         applyLanguage(language);
-        option.closest('.language-switcher').removeAttribute('open');
     });
     applyLanguage(getPreferredLanguage());
 }
